@@ -132,6 +132,22 @@ public class PatternSettings : MonoBehaviour
         topSortingOrder = 0;
         Debug.Log("すべてのパーツを削除しました");
     }
+    public void SetTextParts(Sprite textSprite)
+    {
+        Debug.Log("文字ボタンが押されました");
+        if (textSprite ==null)
+        {
+            Debug.LogWarning("コメントがありません");
+            return;
+        }
+        Debug.Log("コメントを追加しました" + textSprite.name);
+        SetPart(textSprite);
+
+    }
+    public void TestTextButton()
+    {
+        Debug.Log("文字ボタンが押されました！");
+    }
 
     public Texture SelectedTexture => selectedTexture;
 }
