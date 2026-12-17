@@ -3457,6 +3457,7 @@ MonoBehaviour:
   saveCamera: {fileID: 1261388742}
   imageWidth: 1024
   imageHeight: 1024
+  score: 100
 --- !u!1 &561056407
 GameObject:
   m_ObjectHideFlags: 0
@@ -5158,6 +5159,7 @@ MonoBehaviour:
   saveCamera: {fileID: 1261388742}
   imageWidth: 1024
   imageHeight: 1024
+  score: 100
 --- !u!4 &855179550
 Transform:
   m_ObjectHideFlags: 0
@@ -6040,7 +6042,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 961739749}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &961739752
 Camera:
   m_ObjectHideFlags: 0
@@ -8247,7 +8249,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1261388739}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &1261388742
 Camera:
   m_ObjectHideFlags: 0
@@ -8329,6 +8331,7 @@ MonoBehaviour:
   saveCamera: {fileID: 1261388742}
   imageWidth: 1024
   imageHeight: 1024
+  score: 100
 --- !u!1 &1291528014
 GameObject:
   m_ObjectHideFlags: 0
