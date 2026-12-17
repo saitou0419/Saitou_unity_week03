@@ -76,9 +76,7 @@ public class SignImageSaver : MonoBehaviour
         RenderTexture.active = previousActive;
         renderTexture.Release();
         Destroy(renderTexture);
-        Destroy(image);
       
-
         SceneManager.LoadScene("Result");
 
     }

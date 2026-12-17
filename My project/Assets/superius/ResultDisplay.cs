@@ -1,50 +1,58 @@
+
 using TMPro;
 using UnityEngine;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
 
 public class ResultDisplay : MonoBehaviour
 {
     [Header("完成した看板画像")]
-    [SerializeField] private UnityEngine.UI.Image signImage;
+    [SerializeField] private Image signImage;
 
     [Header("看板の点数表示")]
-    [SerializeField] private  TMP_Text  signText;
+    [SerializeField] private TMP_Text signText;
 
-    //private void Start()
-    //{
-    //    if(SignResultManager.Instance == null)
-    //    {
-    //        Debug.LogError("SignResultManagerがありません");
-    //        return;
-    //    }
-    //    Debug.Log("保存画像：" + SignResultManager.Instance.SavedImage);
-    //    Debug.Log("点数：" + SignResultManager.Instance.Score);
-    //    signImage.sprite = SignResultManager.Instance.SavedImage;
-    //    signText.text = "看板点数:" + SignResultManager.Instance.Score + "点";
-    //}
     private void Start()
     {
+        // Managerが存在するか確認
         if (SignResultManager.Instance == null)
         {
             Debug.LogError("SignResultManagerがありません！");
             return;
         }
 
+        // 画像を受け取る
         Sprite image = SignResultManager.Instance.SavedImage;
 
-        Debug.Log("受け取った画像：" + image);
-
-        if (image != null)
+        // 画像が存在するか確認
+        if (image == null)
         {
-            Debug.Log("画像サイズ：" +
-                image.texture.width + " × " +
-                image.texture.height);
+            Debug.LogError("受け取った看板画像が空です！");
+            return;
         }
 
+        if (signImage == null)
+        {
+            Debug.LogError("SignImageが登録されていません！");
+            return;
+        }
+
+        // 画像を設定
         signImage.sprite = image;
         signImage.color = Color.white;
         signImage.enabled = true;
+        signImage.preserveAspect = true;
 
+        // 表示を更新
+        signImage.SetAllDirty();
+        Canvas.ForceUpdateCanvases();
+
+        Debug.Log("画像設定成功！");
+        Debug.Log("画像名：" + image.name);
+        Debug.Log("Textureサイズ：" +
+            image.texture.width + " × " +
+            image.texture.height);
+
+        // 点数を表示
         signText.text =
             "看板点数：" + SignResultManager.Instance.Score + "点";
     }
